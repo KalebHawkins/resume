@@ -1,0 +1,88 @@
+/* Midnight, matching KryoDocs (kalebhawkins.github.io/KryoDocs). */
+:root {
+  --bg: #141210; --surface: #1b1815; --surface-2: #26221d; --fg: #ece6dc; --muted: #a39a8c;
+  --line: #332e27; --accent: #e07a4f; --link: #f0a07c; --header-bg: #100e0c;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-head: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--font); }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site-header {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px;
+  padding: 14px 24px; background: var(--header-bg); border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--fg); font: italic 400 1.4rem var(--font-head); }
+.brand:hover { text-decoration: none; }
+.site-nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.site-nav a { color: var(--fg); }
+.site-nav a.active { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--accent); }
+
+.layout {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px;
+  max-width: 1360px; margin: 0 auto; padding: 32px 24px 48px;
+}
+.sidebar { position: sticky; top: 80px; align-self: start; border-right: 1px solid var(--line); padding-right: 16px; }
+.tree { margin-bottom: 22px; }
+.tree-head { display: block; color: var(--fg); font: 400 1.05rem var(--font-head); margin-bottom: 6px; }
+.tree ul { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 1px solid var(--surface-2); }
+.tree li a { display: block; padding: 2px 0; color: var(--muted); font-size: .92rem; }
+.tree li a:hover { color: var(--fg); text-decoration: none; }
+
+.prose { max-width: 82ch; }
+.prose h1 { font: 400 clamp(2.4rem, 6vw, 3.6rem)/1.1 var(--font-head); margin: 8px 0 10px; }
+.prose h2 {
+  font: 400 .85rem var(--font); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 18px; line-height: 1.8;
+}
+.prose h3 {
+  font: 400 1.8rem var(--font-head); margin: 0 0 16px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--line); scroll-margin-top: 80px;
+}
+.prose hr { border: 0; margin: 36px 0 0; }
+.prose blockquote { margin: 0 0 8px; padding: 0; color: var(--muted); }
+.prose blockquote p { margin: 0; }
+.prose ul { padding-left: 1.2rem; }
+.prose li { margin: 4px 0; }
+.prose li::marker { color: var(--accent); }
+
+/* Experience is a dl; skills and technical are ul > li > dl. */
+.prose dl { margin: 0; }
+.prose dt {
+  font: 400 1.35rem var(--font-head); margin-top: 26px; padding-left: 16px;
+  border-left: 3px solid var(--accent);
+}
+.prose dt:first-child { margin-top: 0; }
+.prose dd { margin: 6px 0 0; padding-left: 19px; }
+.prose dd em:first-child { color: var(--fg); }
+.prose dd strong { display: block; color: var(--muted); font-weight: 400; font-size: .9rem; letter-spacing: .05em; margin-bottom: 4px; }
+.prose dd p { margin: 12px 0 0; }
+.prose ul:has(> li > dl) { list-style: none; padding: 0; }
+.prose li:has(> dl) { margin: 0 0 16px; }
+.prose li dt { font-size: 1.1rem; margin-top: 0; }
+.prose li dd { color: var(--muted); }
+
+/* The footer section is for the PDF exports; the page header already has the contact line. */
+#footer, #footer ~ * { display: none; }
+
+.site-footer {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  max-width: 1360px; margin: 0 auto; padding: 18px 24px 32px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem;
+}
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 12px; }
+}
+
+@media print {
+  :root { --bg: #fff; --fg: #111; --muted: #444; --line: #ccc; --accent: #a8471f; --link: #a8471f; }
+  .site-header, .sidebar, .site-footer { display: none; }
+  .layout { display: block; padding: 0; }
+  .prose { max-width: none; }
+  .prose dt, .prose h3 { break-after: avoid; }
+}

@@ -1,1 +1,8 @@
-theme: jekyll-theme-midnight
+title: Kaleb Hawkins
+description: Resume of Kaleb Hawkins, Site Reliability Engineer and Cloud Engineer.
+kryodocs: https://kalebhawkins.github.io/KryoDocs/
+github: https://github.com/KalebHawkins
+markdown: kramdown
+exclude:
+  - generate.sh
+  - README.md

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }} · Resume</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="{{ '/assets/css/midnight.css' | relative_url }}">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+<nav class="site-nav" aria-label="Main">
+<a class="active" aria-current="page" href="{{ '/' | relative_url }}">Resume</a>
+<a href="{{ site.kryodocs }}">KryoDocs</a>
+<a href="{{ site.github }}">GitHub</a>
+</nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Sections">
+<div class="tree">
+<span class="tree-head">On this page</span>
+<ul>
+<li><a href="#profile">Profile</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#technical">Technical</a></li>
+<li><a href="#certifications">Certifications</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#experience">Experience</a></li>
+</ul>
+</div>
+<div class="tree">
+<span class="tree-head">PDF</span>
+<ul>
+<li><a href="{{ 'swissen.pdf' | relative_url }}">Swissen</a></li>
+<li><a href="{{ 'modern.pdf' | relative_url }}">Modern</a></li>
+<li><a href="{{ 'readable.pdf' | relative_url }}">Readable</a></li>
+<li><a href="{{ 'roboto.pdf' | relative_url }}">Roboto</a></li>
+<li><a href="{{ 'blockish.pdf' | relative_url }}">Blockish</a></li>
+<li><a href="{{ 'unstyled.pdf' | relative_url }}">Unstyled</a></li>
+</ul>
+</div>
+<div class="tree">
+<span class="tree-head">Other HTML styles</span>
+<ul>
+<li><a href="{{ 'swissen.html' | relative_url }}">Swissen</a></li>
+<li><a href="{{ 'modern.html' | relative_url }}">Modern</a></li>
+<li><a href="{{ 'readable.html' | relative_url }}">Readable</a></li>
+<li><a href="{{ 'roboto.html' | relative_url }}">Roboto</a></li>
+<li><a href="{{ 'blockish.html' | relative_url }}">Blockish</a></li>
+<li><a href="{{ 'unstyled.html' | relative_url }}">Unstyled</a></li>
+</ul>
+</div>
+</aside>
+<main class="prose">
+{{ content }}
+</main>
+</div>
+<footer class="site-footer">
+<span>Built from <a href="https://github.com/KalebHawkins/resume/blob/main/resume.md">resume.md</a></span>
+<span><a href="{{ site.kryodocs }}">KryoDocs</a> · <a href="{{ site.github }}">GitHub</a></span>
+</footer>
+</body>
+</html>

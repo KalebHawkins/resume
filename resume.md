@@ -1,7 +1,7 @@
 # Kaleb Hawkins
 ## Site Reliability Engineer<br /> Process Automation Consultant
 
-> [KalebHawkins@outlook.com](KalebHawkins@outlook.com)  
+> [KalebHawkins@outlook.com](mailto:KalebHawkins@outlook.com)  
 > (205) 767-1169
 
 ------
@@ -139,6 +139,6 @@ Honda Alabama Auto Plant - MSA Cloud Engineer
 
 ### Footer {#footer}
 
-Kaleb Hawkins -- [KalebHawkins@outlook.com](KalebHawkins@outlook.com) -- (205) 767-1169
+Kaleb Hawkins -- [KalebHawkins@outlook.com](mailto:KalebHawkins@outlook.com) -- (205) 767-1169
 
 ------
