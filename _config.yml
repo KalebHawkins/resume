@@ -2,6 +2,8 @@ title: Kaleb Hawkins
 description: Resume of Kaleb Hawkins, Site Reliability Engineer and Cloud Engineer.
 kryodocs: https://kalebhawkins.github.io/KryoDocs/
 github: https://github.com/KalebHawkins
+headline: Site Reliability Engineer and Process Automation Consultant.
+email: KalebHawkins@outlook.com
 markdown: kramdown
 exclude:
   - generate.sh

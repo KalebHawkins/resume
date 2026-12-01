@@ -5,33 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ site.title }} · Resume</title>
 <meta name="description" content="{{ site.description }}">
-<link rel="stylesheet" href="{{ '/assets/css/midnight.css' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/resume.css' | relative_url }}">
 </head>
 <body>
-<header class="site-header">
-<a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-<nav class="site-nav" aria-label="Main">
-<a class="active" aria-current="page" href="{{ '/' | relative_url }}">Resume</a>
+<header class="topbar"><div class="wrap inner">
+<a class="brand" href="{{ '/' | relative_url }}"><b>Kaleb</b> Hawkins</a>
+<nav class="topnav" aria-label="Main">
+<a class="here" aria-current="page" href="{{ '/' | relative_url }}">Resume</a>
 <a href="{{ site.kryodocs }}">KryoDocs</a>
 <a href="{{ site.github }}">GitHub</a>
 </nav>
-</header>
-<div class="layout">
-<aside class="sidebar" aria-label="Sections">
-<div class="tree">
-<span class="tree-head">On this page</span>
-<ul>
-<li><a href="#profile">Profile</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#technical">Technical</a></li>
-<li><a href="#certifications">Certifications</a></li>
-<li><a href="#education">Education</a></li>
-<li><a href="#experience">Experience</a></li>
-</ul>
+</div></header>
+
+<div class="wrap fm">
+<div class="meta-row"><span class="chip">resume</span></div>
+<h1>{{ site.title }}</h1>
+<p class="one">{{ site.headline }}</p>
+<div class="tags">
+<a class="btn pri" href="mailto:{{ site.email }}">{{ site.email }}</a>
+<a class="btn" href="{{ 'swissen.pdf' | relative_url }}">PDF ↓</a>
+<a class="btn" href="{{ site.kryodocs }}">KryoDocs ↗</a>
 </div>
-<div class="tree">
-<span class="tree-head">PDF</span>
-<ul>
+</div>
+
+<div class="wrap layout">
+<nav class="rail" aria-label="Sections">
+<div class="lbl">Contents</div>
+<ol>
+<li><a href="#profile"><span class="node">1</span><span class="pname">Profile</span></a></li>
+<li><a href="#skills"><span class="node">2</span><span class="pname">Skills</span></a></li>
+<li><a href="#technical"><span class="node">3</span><span class="pname">Technical</span></a></li>
+<li><a href="#certifications"><span class="node">4</span><span class="pname">Certifications</span></a></li>
+<li><a href="#education"><span class="node">5</span><span class="pname">Education</span></a></li>
+<li><a href="#experience"><span class="node">6</span><span class="pname">Experience</span></a></li>
+</ol>
+<div class="lbl downloads">PDF</div>
+<ul class="dl-list">
 <li><a href="{{ 'swissen.pdf' | relative_url }}">Swissen</a></li>
 <li><a href="{{ 'modern.pdf' | relative_url }}">Modern</a></li>
 <li><a href="{{ 'readable.pdf' | relative_url }}">Readable</a></li>
@@ -39,10 +53,8 @@
 <li><a href="{{ 'blockish.pdf' | relative_url }}">Blockish</a></li>
 <li><a href="{{ 'unstyled.pdf' | relative_url }}">Unstyled</a></li>
 </ul>
-</div>
-<div class="tree">
-<span class="tree-head">Other HTML styles</span>
-<ul>
+<div class="lbl downloads">Other HTML styles</div>
+<ul class="dl-list">
 <li><a href="{{ 'swissen.html' | relative_url }}">Swissen</a></li>
 <li><a href="{{ 'modern.html' | relative_url }}">Modern</a></li>
 <li><a href="{{ 'readable.html' | relative_url }}">Readable</a></li>
@@ -50,15 +62,44 @@
 <li><a href="{{ 'blockish.html' | relative_url }}">Blockish</a></li>
 <li><a href="{{ 'unstyled.html' | relative_url }}">Unstyled</a></li>
 </ul>
-</div>
-</aside>
-<main class="prose">
+</nav>
+<div class="content"><article class="article"><div class="prose">
 {{ content }}
-</main>
+</div></article></div>
 </div>
-<footer class="site-footer">
+
+<footer class="site-footer"><div class="wrap inner">
 <span>Built from <a href="https://github.com/KalebHawkins/resume/blob/main/resume.md">resume.md</a></span>
 <span><a href="{{ site.kryodocs }}">KryoDocs</a> · <a href="{{ site.github }}">GitHub</a></span>
-</footer>
+</div></footer>
+<script>
+/* Rail scroll-sync, same as KryoDocs. */
+(function () {
+  var rail = document.querySelector('.rail');
+  if (!rail) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var links = Array.prototype.slice.call(rail.querySelectorAll('ol a[href^="#"]'));
+  var targets = [], map = {};
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+    a.addEventListener('click', function (e) {
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
+    });
+  });
+  if (links[0]) links[0].classList.add('active');
+  if (!('IntersectionObserver' in window)) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        links.forEach(function (a) { a.classList.remove('active'); });
+        var a = map[en.target.id]; if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  targets.forEach(function (t) { obs.observe(t); });
+})();
+</script>
 </body>
 </html>

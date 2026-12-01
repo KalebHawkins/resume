@@ -1,0 +1,51 @@
+/* Resume-only styles on top of the shared KryoDocs base.css and theme.css. */
+
+/* .fm resets .wrap's side padding in base.css; put it back so the head lines up with the body. */
+.wrap.fm { padding-left: 20px; padding-right: 20px; }
+
+/* The page head shows name, role and contact; hide the copies at the top of resume.md (they stay for print and PDFs). */
+.prose > h1:first-child, .prose > h1 + h2, .prose > h2 + blockquote, .prose > blockquote + hr { display: none; }
+
+/* resume.md uses ### for sections; style them like KryoDocs ## sections. */
+.prose hr { display: none; }
+.prose h3 { font-size: 1.5rem; margin: 2.2rem 0 .8rem; padding-top: 1.4rem; border-top: 1px solid var(--line-soft); scroll-margin-top: 90px; }
+.prose h3#profile { border-top: 0; padding-top: 0; margin-top: 0; }
+#footer, #footer ~ * { display: none; }
+
+/* Skills and Technical are ul > li > dl; render as panels. */
+.prose ul:has(> li > dl) { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.prose li:has(> dl) { margin: 0; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; background: var(--panel); padding: .75rem .95rem; }
+.prose li dl { margin: 0; }
+.prose li dt { font-family: var(--head); font-weight: 600; color: var(--fg); font-size: 1rem; }
+.prose li dd { margin: .3rem 0 0; color: var(--muted); font-size: .93rem; }
+
+/* Certifications: plain list as pills. */
+#certifications + ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+#certifications + ul li { margin: 0; font-family: var(--mono); font-size: .76rem; color: var(--accent); background: var(--accent-dim); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; padding: .25rem .7rem; }
+
+/* Experience is a dl of employer (dt) and role/years/details (dd); render as a timeline. */
+#experience + dl { margin: 0; position: relative; padding-left: 1.4rem; border-left: 2px solid var(--line); }
+#experience + dl dt { position: relative; font-family: var(--head); font-weight: 600; font-size: 1.12rem; color: var(--fg); margin-top: 1.8rem; }
+#experience + dl dt:first-child { margin-top: 0; }
+#experience + dl dt::before { content: ""; position: absolute; left: calc(-1.4rem - 7px); top: .45em; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+#experience + dl dd { margin: .35rem 0 0; color: var(--fg); }
+#experience + dl dd > p:first-child em, #experience + dl dd > em:first-child { color: var(--accent); font-style: normal; font-family: var(--mono); font-size: .86rem; }
+#experience + dl dd strong { display: table; font-family: var(--mono); font-weight: 400; font-size: .72rem; color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: .05rem .45rem; margin: .25rem 0 .3rem; }
+#experience + dl dd p { margin: .6rem 0 0; }
+#experience + dl dd ul { margin: .5rem 0 0; }
+
+/* Download links under the rail. */
+.rail .downloads { margin-top: 1.4rem; }
+.rail .dl-list { list-style: none; margin: 0; padding: 0 0 0 .3rem; }
+.rail .dl-list a { display: block; padding: .22rem 0; font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+.rail .dl-list a:hover { color: var(--accent); text-decoration: none; }
+
+@media (max-width: 860px) { .rail .downloads, .rail .dl-list { display: none; } }
+
+@media print {
+  .topbar, .fm, .rail, .site-footer { display: none; }
+  .layout { display: block; padding: 0; }
+  .prose { max-width: none; }
+  .prose > h1:first-child, .prose > h1 + h2, .prose > h2 + blockquote { display: block; }
+  .prose h3 { break-after: avoid; }
+}
